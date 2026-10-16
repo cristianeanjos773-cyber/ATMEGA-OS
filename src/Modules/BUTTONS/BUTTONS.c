@@ -33,29 +33,36 @@ void BUTTONS_TASK(void) {
 
 void ACTIVATE_BUTTON(BUTTON_CONFIG BUTTON) {
     
-    uint8_t SELECTED_BUTTON_PIN = BUTTON.BUTTON_PIN;  
-
     for (uint8_t i = 0; i < MAX_BUTTONS; i++) {
 
-        uint8_t ITERATED_BUTTON_PIN = BUTTONS_ON_QUEUE[i].BUTTON_PIN; 
+        BUTTON_CONFIG ITERATED_BUTTON = BUTTONS_ON_QUEUE[i]; 
 
-        if (ITERATED_BUTTON_PIN == SELECTED_BUTTON_PIN) {
+        if (ITERATED_BUTTON.ACTIVE == BUTTON_ACTIVATED) {
+            continue;  
+        }
+
+        if (ITERATED_BUTTON.BUTTON_NAME == BUTTON.BUTTON_NAME) {
             BUTTONS_ON_QUEUE[i].ACTIVE = BUTTON_ACTIVATED;      
         }
 
     }
+
 }
 
 void DEACTIVATE_BUTTON(BUTTON_CONFIG BUTTON) {
-    uint8_t SELECTED_BUTTON_PIN = BUTTON.BUTTON_PIN;  
-
+    
     for (uint8_t i = 0; i < MAX_BUTTONS; i++) {
 
-        uint8_t ITERATED_BUTTON_PIN = BUTTONS_ON_QUEUE[i].BUTTON_PIN; 
+        BUTTON_CONFIG ITERATED_BUTTON = BUTTONS_ON_QUEUE[i]; 
 
-        if (ITERATED_BUTTON_PIN == SELECTED_BUTTON_PIN) {
-            BUTTONS_ON_QUEUE[i].ACTIVE = BUTTON_DEACTIVATED;      
+        if (ITERATED_BUTTON.ACTIVE == BUTTON_ACTIVATED) {
+            continue;  
+        }
+
+        if (ITERATED_BUTTON.BUTTON_NAME == BUTTON.BUTTON_NAME) {
+            BUTTONS_ON_QUEUE[i].ACTIVE = BUTTON_ACTIVATED;      
         }
 
     }
+
 }

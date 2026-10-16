@@ -49,7 +49,6 @@ char USART_READ() {
     
     //char ADC_STRING_BUFFER[10];
     char MESSAGE = RX_BUFFER[RX_index_out];
-    ON_SERIAL_MESSAGE(MESSAGE); 
     RX_index_out = (RX_index_out + 1) % BUFFER_SIZE;  
     
     return MESSAGE; 

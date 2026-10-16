@@ -7,6 +7,7 @@
 
 #define SINGLE_LETTER_MODE 0 
 #define STRING_MODE 1 
+#define USART_NULL_READ 0x00 
 
 void USART_INIT(); 
 void SETUP_RECEIVER_AND_SENDER(); 

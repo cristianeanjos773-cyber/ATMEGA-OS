@@ -1,9 +1,10 @@
 #include <stdint.h> 
 
 typedef enum {
-    IS_BOOTING,
-    SYSTEM_IS_READY, 
+    SYSTEM_IS_BOOTING,
+    SYSTEM_IS_READY,
+    SYSTEM_IS_RUNNING, 
     SYSTEM_SLEEPING, 
     SYSTEM_FAULT,  
-    SYSTEM_RECOVERY,
+    SYSTEM_RECOVERY
 } SYSTEM_STATES; 

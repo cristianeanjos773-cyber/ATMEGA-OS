@@ -1,4 +1,5 @@
 #pragma once
+
 #include "Modules/utils/ControlElectricity.h"
 #include "Modules/GLOBAL/GLOBAL_TYPES.h"
 #include "Modules/GLOBAL/PINS_DEFINITIONS.h"

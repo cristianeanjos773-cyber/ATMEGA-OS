@@ -1,19 +1,22 @@
 #pragma once
 
 #include "GLOBAL_TYPES.h"
-
 #include <avr/io.h>
-
 #include "Modules/BUZZERS/BUZZER_TASK.h"
 #include "Modules/LIGHT_SENSORS/LIGHT_SENSOR_TASK.h"
-
 #include "Modules/SERIAL_FOLDER/USART_TASK.h"
-
 #include "Modules/TEMPERATURE_SENSOR/TEMPERATURE_SENSOR_TASK.h"
 
-#define TOTAL_TASKS 8
+#define TOTAL_TASKS 4
+#define BUZZER_TASK_NUM 0 
+#define LIGHT_SENSOR_TASK_NUM 1
+#define TEMPERATURE_SENSOR_TASK_NUM 2 
+#define USART_TASK_NUM 3  w
 
 extern TASK_CONFIG TASK_SYSTEMS[TOTAL_TASKS]; 
 
 void SCHEDULER_INIT(void);
+void SCHEDULER_DISABLE_TASK(uint8_t TASK_NUM); 
+
+void SCHEDULER_ENABLE_TASK(uint8_t TASK_NUM); 
 void SCHEDULER_RUN(void);  

@@ -2,3 +2,21 @@
 
 #include <avr/io.h>
 
+//----LIGHT SENSOR
+#define LIGHT_SENSOR_PIN 0 
+
+
+//----TEMPERATURE_SENSOR
+#define TEMPERATURE_SENSOR_PIN 1 
+
+//----BUZZER
+#define BUZZER_PORT PORTD
+#define BUZZER_PIN PD6 
+#define BUZZER_DDR DDRD 
+#define BUZZER_PINX PIND
+
+//----DEBUG_LED
+#define DEBUG_LED_DDR DDRD
+#define DEBUG_LED_PORT PORTD
+#define DEBUG_LED_PIN PD2
+#define DEBUG_LED_PINX PIND 

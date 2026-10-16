@@ -6,9 +6,11 @@ Purpose: to store all types inside of this module.
 
 typedef struct { /*This will be the type of the requested quests*/
     void(*TASK_FUNCTION)(void); 
-    volatile uint16_t TASK_TIME; // how much time this task should run  
+    const char *TASK_NAME; 
+    uint16_t TASK_TIME; // how much time this task should run  
     uint16_t TIMER_COUNTER; // the count thats gonna increase as time passes
     uint8_t READY_TO_EXECUTE;
+    uint8_t ENABLED; 
 } TASK_CONFIG   ;
 
 typedef enum {

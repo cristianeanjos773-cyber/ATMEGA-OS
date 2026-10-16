@@ -1,5 +1,3 @@
-
-
 #include "BUZZER_TASK.h" 
 
 static uint8_t BUZZER_PLAY_TIME = 0; 
@@ -7,17 +5,18 @@ static uint8_t BUZZER_ENABLED = 0;
 static BUZZER_MODE_ENUM BUZZER_MODE = BUZZER_MODE_HIGH_PITCH; 
 
 void BUZZER_TASK(void) {   
+      //PUT_ELECTRICITY(&DEBUG_LED_PORT, DEBUG_LED_PIN); 
     
     if (!BUZZER_ENABLED) {
         return; 
     }
 
    if (BUZZER_MODE == BUZZER_MODE_HIGH_PITCH) { 
-    BUZZER_HIGH_PITCH(); 
+        BUZZER_HIGH_PITCH(); 
    } 
    
-   else if (BUZZER_MODE == BUZZER_MODE_BIP) {
-    BUZZER_BIP(); 
+   else if (BUZZER_MODE == BUZZER_MODE_BIP) {  
+        BUZZER_BIP(); 
    }
 
 }

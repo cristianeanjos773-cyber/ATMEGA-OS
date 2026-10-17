@@ -3,7 +3,9 @@
 #define BUTTON_PRESSED 1 
 #define BUTTON_NOT_PRESSED 0 
 
-//uint8_t LOGGED_BUTTONS_NUM = 0;  
+static BUTTON_CONFIG BUTTONS_ON_QUEUE[MAX_BUTTONS] = {}; 
+
+uint8_t LOGGED_BUTTONS_NUM = 0;  
 
 static uint8_t CHECK_BUTTON_ELECTRICITY(volatile uint8_t *PIN_REGISTER, uint8_t BUTTON_PIN) {
     
@@ -18,11 +20,11 @@ static uint8_t CHECK_BUTTON_ELECTRICITY(volatile uint8_t *PIN_REGISTER, uint8_t 
 }
 
 void BUTTONS_TASK(void) {
-    for (uint8_t i = 0; 1 < MAX_BUTTONS; i++) {
+    for (uint8_t i = 0; i < MAX_BUTTONS; i++) {
         BUTTON_CONFIG BUTTON = BUTTONS_ON_QUEUE[i];
                
         if (!CHECK_BUTTON_ELECTRICITY(BUTTON.PINx_REGISTER, BUTTON.BUTTON_PIN)) {
-            return; 
+            continue; 
         }
 
         void(*ON_BUTTON_PRESSED_FUNCTION)(void) = BUTTON.ON_BUTTON_PRESSED_FUNCTION; 
@@ -46,6 +48,17 @@ void ACTIVATE_BUTTON(BUTTON_CONFIG BUTTON) {
         }
 
     }
+
+}
+
+void ADD_BUTTON(BUTTON_CONFIG BUTTON) {
+    
+    if (LOGGED_BUTTONS_NUM >= MAX_BUTTONS) {
+        return; 
+    } 
+    
+    BUTTONS_ON_QUEUE[LOGGED_BUTTONS_NUM] = BUTTON; 
+    LOGGED_BUTTONS_NUM++; 
 
 }
 

@@ -1,18 +1,26 @@
 #pragma once
 
-#include "GLOBAL_TYPES.h"
 #include <avr/io.h>
-#include "Modules/BUZZERS/BUZZER_TASK.h"
 #include "Modules/LIGHT_SENSORS/LIGHT_SENSOR_TASK.h"
 #include "Modules/SERIAL_FOLDER/USART_TASK.h"
 #include "Modules/TEMPERATURE_SENSOR/TEMPERATURE_SENSOR_TASK.h"
-#include "Modules/BUTTONS/BUTTONS.h"
+#include "Modules/BUTTONS/BUTTON_TASK.h"
+#include <Modules/OS_FOLDER/GAMES/MEMORY_LED_GAME.h> 
 
-#define TOTAL_TASKS 5
+#include "GLOBAL_TYPES.h"
+#include "Modules/BUZZERS/BUZZER_TASK.h"
+
+
 #define BUZZER_TASK_NUM 0 
 #define LIGHT_SENSOR_TASK_NUM 1
 #define TEMPERATURE_SENSOR_TASK_NUM 2 
 #define USART_TASK_NUM 3  
+#define LED_MEMORY_TASK 4 
+
+#define BUTTON_TASK_NUM 4  
+
+#define TOTAL_TASKS 5
+
 
 extern TASK_CONFIG TASK_SYSTEMS[TOTAL_TASKS]; 
 

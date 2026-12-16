@@ -14,5 +14,8 @@
 
 #include "Modules/ADC/ADC.h"
 
+#include <Modules/LCD/LCD.h>
+#include <Modules/utils/itoa.h>
+
 void LIGHT_SENSOR_INIT(void);
 void LIGHT_SENSOR_TASK(void);  

@@ -1,7 +1,7 @@
 #include "itoa.h"
 
 
-void ITOA(uint8_t VALUE, char *STRING) {
+void ITOA(uint16_t VALUE, char *STRING) {
     int8_t i = 4; 
     
     STRING[5] = '\0'; 

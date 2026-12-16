@@ -2,7 +2,6 @@
 
 #define LCD_ADDRESS 0x27
 
-
 static uint8_t LCD_BUFFER[6];
 
 static void LCD_WAIT_IDLE(void) {
@@ -97,5 +96,5 @@ void LCD_CHANGE_CURSOR(uint8_t LCD_ROW, uint8_t LCD_COLUMN) {
 }
 
 void LCD_TASK(void) {
-
+    
 }

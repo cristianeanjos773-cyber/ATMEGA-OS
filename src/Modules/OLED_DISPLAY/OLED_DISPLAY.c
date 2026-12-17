@@ -1,4 +1,5 @@
 #include <Modules/OLED_DISPLAY/OLED_DISPLAY.h> 
+#include <stdlib.h> 
 
 #define OLED_WIDTH 128
 #define OLED_HEIGHT 64
@@ -93,13 +94,42 @@ void OLED_DRAW_PIXEL(int16_t X_AXIS, int16_t Y_AXIS, uint8_t ON) {
 }
 
 void OLED_DRAW_LINE(uint8_t START_X, uint8_t END_X, uint8_t START_Y, uint8_t END_Y) {
+    
+    int16_t DELTA_X =  abs(END_X - START_X);
+    int16_t DELTA_Y = -abs(END_Y - START_Y);          
+    int16_t STEP_X  = (START_X < END_X) ? 1 : -1;    
+    int16_t STEP_Y  = (START_Y < END_Y) ? 1 : -1;    
+    int16_t ERROR   = DELTA_X + DELTA_Y;
 
+    while (1) {
+
+        OLED_DRAW_PIXEL(START_X, START_Y, 1);
+
+        if (START_X == END_X && START_Y == END_Y) {
+            return; 
+        }
+
+        int16_t ERROR_2 = 2 * ERROR;
+
+        if (ERROR_2 >= DELTA_Y) {
+            ERROR += DELTA_Y; 
+            START_X += STEP_X; 
+        }
+
+        if (ERROR_2 <= DELTA_Y) {
+            ERROR += DELTA_X; 
+            START_Y += STEP_Y; 
+        }
+
+    }
+    
+    
 }
 
 
 void OLED_FLUSH(void) {
     OLED_SET_WINDOW(0, OLED_WIDTH - 1, 0, OLED_PAGES - 1);
     for (uint8_t PAGE = 0; PAGE < OLED_PAGES; PAGE++) {
-        OLED_SEND(OLED_FRAMEBUFFER[PAGE], OLED_WIDTH + 1);        // 129 bytes
+        OLED_SEND(OLED_FRAMEBUFFER[PAGE], OLED_WIDTH + 1);        
     }
 }

@@ -49,3 +49,11 @@ void OLED_CLEAR(void);
 void OLED_DRAW_PIXEL(int16_t X_AXIS, int16_t Y_AXIS, uint8_t ON);
 void OLED_DRAW_LINE(uint8_t START_X, uint8_t END_X, uint8_t START_Y, uint8_t END_Y);
 void OLED_FLUSH(void); 
+
+inline void OLED_DRAW_HORIZONTAL_LINE(uint8_t START_X, uint8_t END_X) {
+    
+}
+
+inline void OLED_DRAW_VERTICAL_LINE(uint8_t START_Y, uint8_t END_Y) {
+
+}

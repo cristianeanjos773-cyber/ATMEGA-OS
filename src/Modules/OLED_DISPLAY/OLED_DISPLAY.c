@@ -1,6 +1,30 @@
 #include <Modules/OLED_DISPLAY/OLED_DISPLAY.h> 
 
+#define OLED_WIDTH 128
+#define OLED_HEIGHT 64
+#define OLED_PAGES (OLED_HEIGHT / 8)
+
+static uint8_t OLED_FRAMEBUFFER[OLED_PAGES][OLED_WIDTH + 1];
+
+static void OLED_SEND(uint8_t *DATA, uint8_t LENGTH) {
+    while (!I2C_WRITE(OLED_DISPLAY_ADDRESS, DATA, LENGTH)) {}
+    while (I2C_GET_STATE() != I2C_IDLE) {}
+}
+
+static void OLED_SET_WINDOW(uint8_t COL_START, uint8_t COL_END,  uint8_t PAGE_START, uint8_t PAGE_END) {
+    
+    uint8_t COMMANDS[] = {
+        OLED_DISPLAY_COMMAND_HEXA,
+        OLED_SET_COLUMN_ADDRESS_COMMAND, COL_START, COL_END,
+        OLED_SET_PAGE_ADDRESS_COMMAND,   PAGE_START, PAGE_END        
+    }; 
+
+    OLED_SEND(COMMANDS, sizeof(COMMANDS)); 
+
+}
+
 void OLED_INIT() {
+
     _delay_ms(100);   
     
     static uint8_t OLED_INIT_COMMANDS[] = {
@@ -34,47 +58,48 @@ void OLED_INIT() {
 
 }
 
-static void OLED_SEND(uint8_t *DATA, uint8_t LENGTH) {
-    while (!I2C_WRITE(OLED_DISPLAY_ADDRESS, DATA, LENGTH)) {}
-    while (I2C_GET_STATE() != I2C_IDLE) {}
+void OLED_FRAME_BUFFER_INIT(void) {
+    for (uint8_t PAGE = 0; PAGE < OLED_PAGES; PAGE++) {
+        OLED_FRAMEBUFFER[PAGE][0] = OLED_DISPLAY_DATA_HEXA; 
+    }
 }
 
-static void OLED_SET_WINDOW(uint8_t COL_START, uint8_t COL_END,  uint8_t PAGE_START, uint8_t PAGE_END) {
-    
-    uint8_t COMMANDS[] = {
-        OLED_DISPLAY_COMMAND_HEXA,
-        OLED_SET_COLUMN_ADDRESS_COMMAND, COL_START, COL_END,
-        OLED_SET_PAGE_ADDRESS_COMMAND,   PAGE_START, PAGE_END        
-    }; 
-
-    OLED_SEND(COMMANDS, sizeof(COMMANDS)); 
-
-}
 
 void OLED_CLEAR(void) {
-
-    static uint8_t PAGE[129];
-
-    PAGE[0] = OLED_DISPLAY_DATA_HEXA;
-    OLED_SET_WINDOW(0, 127, 0, 7);
-        
-    for (uint8_t i = 0; i < 8; i++) {
-        OLED_SEND(PAGE, sizeof(PAGE));
+    for (uint8_t PAGE = 0; PAGE < OLED_PAGES; PAGE++) {
+        for (uint16_t x = 1; x <= OLED_WIDTH; x++) {   // pula o [0], que é o 0x40
+            OLED_FRAMEBUFFER[PAGE][x] = 0;
+        }
     }
-
+    OLED_FLUSH();
 }
 
-void OLED_DRAW_PIXEL(uint8_t X_AXIS, uint8_t Y_AXIS) {
-
-    if (X_AXIS > 127 || Y_AXIS > 63) {
+void OLED_DRAW_PIXEL(int16_t X_AXIS, int16_t Y_AXIS, uint8_t ON) {
+    
+    if (X_AXIS < 0 || X_AXIS >= OLED_WIDTH || Y_AXIS < 0 || Y_AXIS >= OLED_HEIGHT) {
         return;
     }
 
-    uint8_t PAGE = Y_AXIS / 8;  
-    uint8_t Y_AXIS_BIT_MASK = (1 << (Y_AXIS % 8));
-    uint8_t DATA[] = {OLED_DISPLAY_DATA_HEXA, Y_AXIS_BIT_MASK}; 
+    uint8_t MASK = (uint8_t)(1 << (Y_AXIS % 8));
+    
+    if (ON) { 
+       OLED_FRAMEBUFFER[Y_AXIS / 8][X_AXIS + 1] |=  MASK;  
+    }
+    
+    else {
+        OLED_FRAMEBUFFER[Y_AXIS / 8][X_AXIS + 1] &= ~MASK;
+    }
 
-    OLED_SET_WINDOW(X_AXIS, X_AXIS, PAGE, PAGE);
-    OLED_SEND(DATA, sizeof(DATA)); 
+}
 
+void OLED_DRAW_LINE(uint8_t START_X, uint8_t END_X, uint8_t START_Y, uint8_t END_Y) {
+
+}
+
+
+void OLED_FLUSH(void) {
+    OLED_SET_WINDOW(0, OLED_WIDTH - 1, 0, OLED_PAGES - 1);
+    for (uint8_t PAGE = 0; PAGE < OLED_PAGES; PAGE++) {
+        OLED_SEND(OLED_FRAMEBUFFER[PAGE], OLED_WIDTH + 1);        // 129 bytes
+    }
 }

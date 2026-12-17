@@ -41,9 +41,11 @@
 #define OLED_PRECHARGE_VALUE 0xF1
 #define OLED_VCOMH_VALUE  0x40
 
-void OLED_INIT(); 
 static void OLED_SEND(uint8_t *DATA, uint8_t LENGTH);   
 static void OLED_SET_WINDOW(uint8_t COL_START, uint8_t COL_END,  uint8_t PAGE_START, uint8_t PAGE_END); 
+void OLED_INIT(); 
+void OLED_FRAME_BUFFER_INIT(void);
 void OLED_CLEAR(void); 
-void OLED_DRAW_PIXEL(uint8_t X_AXIS, uint8_t Y_AXIS); 
+void OLED_DRAW_PIXEL(int16_t X_AXIS, int16_t Y_AXIS, uint8_t ON);
 void OLED_DRAW_LINE(uint8_t START_X, uint8_t END_X, uint8_t START_Y, uint8_t END_Y);
+void OLED_FLUSH(void); 

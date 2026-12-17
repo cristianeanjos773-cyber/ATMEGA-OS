@@ -35,7 +35,10 @@ void APP_INIT() {
   RED_BUTTON1_INIT(); 
   BLUE_BUTTON_INIT();  
   LCD_INIT(); 
-  //BLACK_BUTTON_INIT();  
+  OLED_INIT(); 
+
+  OLED_CLEAR();
+  OLED_DRAW_PIXEL(64, 32);
 
   LCD_WRITE_STRING("Light:");
   LCD_CHANGE_CURSOR(lcd_row2_base_nibble, 0); 
